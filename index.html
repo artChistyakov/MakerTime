@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFlow Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper bg-default" id="app-bg">
+
+        <header>
+            <div class="logo">
+                <span class="material-symbols-outlined logo-icon">cloud_sync</span>
+                <h1>SkyFlow</h1>
+            </div>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <form class="search-form" id="search-form">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined search-icon">search</span>
+                        <input type="text" id="search-input" placeholder="Введіть місто..." autocomplete="off">
+                        <button type="submit" class="search-btn">Пошук</button>
+                    </div>
+                </form>
+
+                <div class="dropdown-box">
+                    <select id="city-select">
+                        <option value="" disabled selected>Швидкий вибір міста...</option>
+                        <option value="Kyiv">Київ 🇺🇦</option>
+                        <option value="London">Лондон 🇬🇧</option>
+                        <option value="New York">Нью-Йорк 🇺🇸</option>
+                        <option value="Tokyo">Токіо 🇯🇵</option>
+                        <option value="Cairo">Каїр 🇪🇬</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="error-message hidden" id="error-box">
+                <span class="material-symbols-outlined">warning</span>
+                <span id="error-text">Таку локацію не знайдено. Спробуйте ще раз!</span>
+            </div>
+
+            <section class="weather-content" id="weather-content">
+
+                <div class="current-card glass-panel">
+                    <div class="current-header">
+                        <h2 id="city-name">Київ, Україна</h2>
+                        <p id="local-time">Неділя, 12:00</p>
+                    </div>
+
+                    <div class="current-main">
+                        <div class="temp-box">
+                            <span id="current-temp">18</span><span class="degree">°C</span>
+                        </div>
+                        <div class="condition-box">
+                            <div class="sky-display" id="sky-display">
+                                <div class="stars-container hidden" id="stars-container">
+                                    <span class="star star-1">★</span>
+                                    <span class="star star-2">✦</span>
+                                    <span class="star star-3">★</span>
+                                </div>
+
+                                <div class="celestial-body" id="celestial-body"></div>
+
+                                <div class="cloud cloud-back" id="cloud-back"></div>
+                                <div class="cloud cloud-front" id="cloud-front"></div>
+                            </div>
+
+                            <p id="weather-status">Мінлива хмарність</p>
+                        </div>
+                    </div>
+
+                    <div class="current-details">
+                        <div class="detail-item">
+                            <span class="material-symbols-outlined">air</span>
+                            <div>
+                                <p class="detail-label">Вітер</p>
+                                <p id="wind-speed">15 км/год</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="material-symbols-outlined">cloud</span>
+                            <div>
+                                <p class="detail-label">Хмарність</p>
+                                <p id="cloud-cover">40%</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="material-symbols-outlined">water_drop</span>
+                            <div>
+                                <p class="detail-label">Вологість</p>
+                                <p id="humidity">65%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3 class="section-title">Прогноз на 3 дні</h3>
+                    <div class="forecast-container" id="forecast-container">
+
+                        <div class="forecast-card glass-panel">
+                            <h4>Сьогодні</h4>
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/116.png" alt="day1 icon">
+                            <p class="forecast-desc">Мінлива хмарність</p>
+                            <div class="forecast-temp">
+                                <span class="max-temp">+20°C</span>
+                                <span class="min-temp">+12°C</span>
+                            </div>
+                        </div>
+
+                        <div class="forecast-card glass-panel">
+                            <h4>Понеділок</h4>
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png" alt="day2 icon">
+                            <p class="forecast-desc">Ясно</p>
+                            <div class="forecast-temp">
+                                <span class="max-temp">+22°C</span>
+                                <span class="min-temp">+14°C</span>
+                            </div>
+                        </div>
+
+                        <div class="forecast-card glass-panel">
+                            <h4>Вівторок</h4>
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/119.png" alt="day3 icon">
+                            <p class="forecast-desc">Хмарно</p>
+                            <div class="forecast-temp">
+                                <span class="max-temp">+17°C</span>
+                                <span class="min-temp">+10°C</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
